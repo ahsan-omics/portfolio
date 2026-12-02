@@ -137,7 +137,6 @@ h2{font-family:var(--serif);font-size:25px;font-weight:600}
 .card-links span{font-size:13.5px;color:var(--muted)}
 .shot{margin-top:20px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
 .shot img{max-height:400px;width:100%;object-fit:contain;padding:10px}
-.card:first-child .shot img{max-height:480px}
 
 /* ---------- lists ---------- */
 .pubs{display:flex;flex-direction:column;gap:14px;counter-reset:pub}
@@ -257,7 +256,7 @@ footer{color:var(--muted);font-size:13px;padding-top:28px;border-top:1px solid v
         <p><strong>Scale:</strong> 2,408 line Snakefile, 44 rules, 22 analysis scripts and 18 per rule conda environments. Every setting is validated at startup, and problems are collected and reported together.</p>
         <p><strong>Tested on:</strong> several kinds of dataset, including a public colorectal cancer cohort (Feng et al. 2015) at 40 carcinoma against 40 control, a three group run, and a 138 sample benchmark at full depth on the NUST HPC cluster. A manuscript is in preparation.</p>
         <div class="tags"><span class="tag">Snakemake</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">Kraken2</span><span class="tag">Bracken</span><span class="tag">ALDEx2</span><span class="tag">MaAsLin3</span><span class="tag">HPC</span></div>
-        <div class="shot"><img src="shots/biomedelta.png" alt="The BiomeDelta workflow, from inputs and startup checks through preprocessing, classification, diversity and group statistics to the run summary" loading="lazy"></div>
+        <div class="shot"><img src="shots/biomedelta.png" alt="BiomeDelta in five stages: raw reads, preprocessing, classification, statistics, report" loading="lazy"></div>
         <div class="card-links"><span>Repository available on request. Manuscript in preparation.</span></div>
       </article>
 
