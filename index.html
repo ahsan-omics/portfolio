@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Ahsan Rafi | Computational Microbiology</title>
+<meta name="description" content="M.S. Industrial Biotechnology at NUST, Islamabad. Reproducible pipelines for metagenomics and comparative genomics.">
+<meta name="author" content="Muhammad Ahsan Rafi">
+<meta property="og:title" content="Muhammad Ahsan Rafi | Computational Microbiology">
+<meta property="og:description" content="Reproducible pipelines for metagenomics and comparative genomics.">
+<meta property="og:image" content="profile.jpg">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#129516;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#faf8f4; --panel:#ffffff; --ink:#17150f; --muted:#6b655a; --rule:#e3ded2;
+  --accent:#9a3b1f; --accent-soft:#f3e4dc; --shadow:0 1px 2px rgba(23,21,15,.04),0 8px 24px rgba(23,21,15,.06);
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Source Serif 4',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --rail:248px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#16150f; --panel:#1e1c16; --ink:#f2efe7; --muted:#9c958a; --rule:#2e2b24;
+    --accent:#e0724a; --accent-soft:#33241c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#16150f; --panel:#1e1c16; --ink:#f2efe7; --muted:#9c958a; --rule:#2e2b24;
+  --accent:#e0724a; --accent-soft:#33241c; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.018em}
+p{margin:0 0 1em}
+ul{margin:0;padding:0;list-style:none}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- rail ---------- */
+.rail{
+  position:fixed;inset:0 auto 0 0;width:var(--rail);padding:28px 22px;
+  background:var(--panel);border-right:1px solid var(--rule);
+  display:flex;flex-direction:column;gap:26px;overflow-y:auto;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--rule)}
+.brand b{display:block;font-size:14px;font-weight:600;letter-spacing:-.01em}
+.brand .mono{font-size:9.5px;letter-spacing:.05em;line-height:1.35;display:block}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;
+  text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;
+  border-left:3px solid transparent;transition:background .18s,color .18s;
+}
+.nav a:hover{background:var(--accent-soft);color:var(--ink)}
+.nav a.active{background:var(--accent-soft);color:var(--ink);font-weight:600;border-left-color:var(--accent)}
+.nav svg{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;fill:none;stroke-width:1.7}
+.rail-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.availability{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+  padding:10px 12px;border:1px solid var(--rule);border-radius:10px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 7px}
+.theme-toggle{
+  all:unset;cursor:pointer;font-size:12.5px;color:var(--muted);padding:8px 12px;
+  border:1px solid var(--rule);border-radius:10px;text-align:center;
+}
+.theme-toggle:hover{color:var(--ink);background:var(--accent-soft)}
+
+/* ---------- layout ---------- */
+main{margin-left:var(--rail);padding:48px 44px 88px;max-width:980px}
+section{margin-bottom:72px;scroll-margin-top:24px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
+h2{font-family:var(--serif);font-size:25px;font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:start;margin-bottom:76px}
+.hero h1{font-family:var(--serif);font-size:clamp(31px,4vw,45px);font-weight:600;margin-bottom:18px}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.lede{font-size:16.5px;color:var(--muted);max-width:52ch;margin-bottom:26px}
+.lede strong{color:var(--ink);font-weight:500}
+.portrait{position:relative;width:176px;flex:0 0 176px}
+.portrait img{width:176px;height:176px;border-radius:50%;object-fit:cover;border:1px solid var(--rule);box-shadow:var(--shadow)}
+.portrait figcaption{margin-top:12px;text-align:center}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:10px 17px;border-radius:999px;
+  text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--rule);
+  background:var(--panel);transition:border-color .18s,background .18s,transform .18s;
+}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:.9}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ---------- facts ---------- */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.fact{background:var(--panel);padding:18px 20px}
+.fact b{display:block;font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.fact span{font-size:12.5px;color:var(--muted)}
+
+/* ---------- work ---------- */
+.work{display:flex;flex-direction:column;gap:18px}
+.card{
+  background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:26px 28px;
+  box-shadow:var(--shadow);transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:var(--accent)}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.card h3{font-family:var(--serif);font-size:21px;font-weight:600}
+.card .role{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.card p{font-size:15px;color:var(--muted);max-width:74ch}
+.card p strong{color:var(--ink);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border:1px solid var(--rule);border-radius:6px;color:var(--muted)}
+.card-links{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap}
+.card-links a{font-size:13.5px;font-weight:500;color:var(--accent);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.card-links a:hover{text-decoration:underline}
+.card-links span{font-size:13.5px;color:var(--muted)}
+.shot{margin-top:20px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
+.shot img{max-height:400px;width:100%;object-fit:contain;padding:10px}
+.card:first-child .shot img{max-height:480px}
+
+/* ---------- lists ---------- */
+.pubs{display:flex;flex-direction:column;gap:14px;counter-reset:pub}
+.pub{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:18px 20px;background:var(--panel);border:1px solid var(--rule);border-radius:12px}
+.pub::before{counter-increment:pub;content:counter(pub,decimal-leading-zero);font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+.pub p{margin:0;font-size:14.5px}
+.pub .meta{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.entry{position:relative;margin-bottom:26px}
+.entry::before{content:"";position:absolute;left:-26px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
+.entry h3{font-size:16px;font-weight:600;margin-bottom:2px}
+.entry .where{font-size:14px;color:var(--muted)}
+.entry .when{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.07em;margin-bottom:4px}
+.entry ul{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.entry li{font-size:14.5px;color:var(--muted);padding-left:15px;position:relative}
+.entry li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:1.5px;background:var(--muted)}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.skillset h3{font-size:13px;font-weight:600;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:5px 11px;border:1px solid var(--rule);border-radius:999px;color:var(--muted);background:var(--panel)}
+
+.plain{display:flex;flex-direction:column;gap:9px}
+.plain li{font-size:14.5px;color:var(--muted);display:flex;gap:10px}
+.plain li b{color:var(--ink);font-weight:500}
+.plain .yr{font-family:var(--mono);font-size:11px;color:var(--muted);flex:0 0 62px;padding-top:3px}
+
+/* ---------- contact ---------- */
+.contact{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:32px;box-shadow:var(--shadow)}
+.contact h2{margin-bottom:8px}
+footer{color:var(--muted);font-size:13px;padding-top:28px;border-top:1px solid var(--rule);margin-top:40px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .rail{
+    position:static;width:auto;flex-direction:row;align-items:center;gap:16px;
+    border-right:0;border-bottom:1px solid var(--rule);padding:14px 16px;overflow-x:auto;
+  }
+  .rail-foot{margin:0 0 0 auto;flex-direction:row;align-items:center;flex:0 0 auto}
+  .availability{display:none}
+  .brand{flex:0 0 auto}
+  .brand span{display:none}
+  .nav{flex-direction:row;gap:2px;flex:1 1 auto;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{border-left:0;border-bottom:3px solid transparent;padding:7px 11px;white-space:nowrap}
+  .nav a.active{border-left:0;border-bottom-color:var(--accent)}
+  .nav svg{display:none}
+  main{margin-left:0;padding:36px 20px 72px}
+  .hero{grid-template-columns:1fr;gap:28px}
+  .portrait{order:-1;width:124px;flex-basis:124px}
+  .portrait img{width:124px;height:124px}
+  .portrait figcaption{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  section{margin-bottom:56px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail">
+  <a class="brand" href="#top">
+    <img src="profile.jpg" alt="">
+    <span><b>Ahsan Rafi</b><span class="mono">Metagenomics</span></span>
+  </a>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#work"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3"/></svg>Selected work</a>
+    <a href="#publications"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg>Publications</a>
+    <a href="#background"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM5 11v5l7 4 7-4v-5"/></svg>Background</a>
+    <a href="#skills"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Skills</a>
+    <a href="#more"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 17.3 6.2 20.8l1.6-6.6L2.6 9.8l6.8-.5z"/></svg>Talks &amp; training</a>
+    <a href="#contact"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Contact</a>
+  </nav>
+
+  <div class="rail-foot">
+    <div class="availability"><span class="dot"></span> Seeking a PhD position</div>
+    <button class="theme-toggle" id="themeToggle" type="button">Switch theme</button>
+  </div>
+</aside>
+
+<main id="top">
+
+  <div class="hero">
+    <div>
+      <h1>Unravelling the code of <em>life</em>.</h1>
+      <p class="lede">I am <strong>Muhammad Ahsan Rafi</strong>, a biotechnology graduate finishing my M.S. at ASAB, NUST in Islamabad. I started at the bench, culturing bacteria and running diagnostics, and over the last two years my work has moved almost entirely to the computational side: metagenomics, comparative genomics, and the statistics that decide what a result actually means. Recently I have been working on method development and on testing whether published results reproduce. My goal is to work in both directions: generating my own sequence data at the bench, and validating computational findings experimentally.</p>
+      <div class="cta">
+        <a class="btn primary" href="Muhammad_Ahsan_Rafi_CV.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>Download CV</a>
+        <a class="btn" href="https://github.com/ahsan-omics"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 00-.9-2.6c3-.3 6.2-1.5 6.2-6.7A5.2 5.2 0 0019.9 5a4.9 4.9 0 00-.1-3.6s-1.1-.3-3.6 1.4a12.3 12.3 0 00-6.4 0C7.3 1.1 6.2 1.4 6.2 1.4A4.9 4.9 0 006.1 5a5.2 5.2 0 00-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 00-.9 2.6V22"/></svg>GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahsan-rafi/"><svg viewBox="0 0 24 24"><path d="M4 9h3v11H4zM5.5 4.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10 20V9h3v1.6c.6-1 1.8-1.9 3.5-1.9 2.6 0 4.5 1.7 4.5 5.2V20h-3v-5.4c0-1.8-.8-2.8-2.3-2.8s-2.7 1-2.7 2.9V20z"/></svg>LinkedIn</a>
+        <a class="btn" href="mailto:mahsan.msibt13asab@student.nust.edu.pk"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Email</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="profile.jpg" alt="Muhammad Ahsan Rafi">
+      <figcaption class="mono">Islamabad, Pakistan</figcaption>
+    </figure>
+  </div>
+
+  <section id="work">
+    <div class="eyebrow"><h2>Selected work</h2></div>
+    <div class="work">
+
+      <article class="card">
+        <div class="card-top">
+          <h3>BiomeDelta</h3>
+          <span class="role">M.S. thesis, 2025 to 2026</span>
+        </div>
+        <p>A Snakemake pipeline that takes raw paired end shotgun reads to group level statistics in one command: quality control, trimming, host read removal, Kraken2 and Bracken classification, diversity, differential abundance with ALDEx2, and metadata aware association analysis using MaAsLin3. It ends in a single plain language HTML report a wet lab user can read without scripting.</p>
+        <p><strong>Scale:</strong> 2,408 line Snakefile, 44 rules, 22 analysis scripts and 18 per rule conda environments. Every setting is validated at startup, and problems are collected and reported together.</p>
+        <p><strong>Tested on:</strong> several kinds of dataset, including a public colorectal cancer cohort (Feng et al. 2015) at 40 carcinoma against 40 control, a three group run, and a 138 sample benchmark at full depth on the NUST HPC cluster. A manuscript is in preparation.</p>
+        <div class="tags"><span class="tag">Snakemake</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">Kraken2</span><span class="tag">Bracken</span><span class="tag">ALDEx2</span><span class="tag">MaAsLin3</span><span class="tag">HPC</span></div>
+        <div class="shot"><img src="shots/biomedelta.png" alt="The BiomeDelta workflow, from inputs and startup checks through preprocessing, classification, diversity and group statistics to the run summary" loading="lazy"></div>
+        <div class="card-links"><span>Repository available on request. Manuscript in preparation.</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>XDR <i>Salmonella</i> Typhi: checking published resistance calls</h3>
+          <span class="role">Independent reanalysis, 2026</span>
+        </div>
+        <p>Typhoid in Pakistan went from treatable to extensively drug resistant in about a year. I pulled 200 Pakistani genomes out of the Global Typhoid Genomics Consortium's collection, 100 from the XDR clone and 100 from its closest non XDR relative, matched on year, and ran four resistance gene tools over all of them to see whether independent tools reproduce the published calls.</p>
+        <p><strong>Result:</strong> 1,585 of 1,592 genome by feature calls agree, which is 99.56 percent, and both disagreements have a mechanism rather than being unexplained. The biology held too: the fluoroquinolone mutation was already in 98 of 99 controls, so what separates the two groups is a single plasmid, not a mutation.</p>
+        <p><strong>A methods result worth having:</strong> one tool reported a plasmid in 153 of 199 genomes that nothing else saw. Same database as the tool that found zero, different default cutoff. Put both on one threshold and all 153 disappear.</p>
+        <div class="tags"><span class="tag">AMRFinderPlus</span><span class="tag">ABRicate</span><span class="tag">PlasmidFinder</span><span class="tag">ResFinder</span><span class="tag">CARD</span><span class="tag">Python</span><span class="tag">ENA</span></div>
+        <div class="shot"><img src="shots/typhi.png" alt="Prevalence of each resistance gene in the XDR and non-XDR groups" loading="lazy"></div>
+        <div class="card-links"><a href="https://github.com/ahsan-omics/salmonella-typhi-xdr-amr">View repository</a></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>ME/CFS gut microbiome</h3>
+          <span class="role">Reproducible reanalysis, 2026</span>
+        </div>
+        <p>A Snakemake workflow around QIIME 2 and DADA2 that re-runs a 16S amplicon study of 61 stool samples from people with myalgic encephalomyelitis and matched healthy controls, starting from accession numbers alone.</p>
+        <p><strong>Result:</strong> the two groups do differ, but the effect is small. Shannon diversity differs at p = 0.026, PERMANOVA on weighted UniFrac at p = 0.021, and disease status explains only 2 to 4 percent of the variation between samples. Age explains about as much. Two of 172 genera differ.</p>
+        <p><strong>Why it was worth doing:</strong> a 16S reanalysis is only as good as the decisions nobody writes down. Three of them changed the answer here: which copy of the reads you download, whether the paired reads actually overlap before you merge them, and whether rarefying is the right move for every test or only for some. Each one is documented in the repository with the measurement behind it, so the result can be argued with.</p>
+        <div class="tags"><span class="tag">Snakemake</span><span class="tag">QIIME 2</span><span class="tag">DADA2</span><span class="tag">ANCOM-BC</span><span class="tag">PERMANOVA</span><span class="tag">R</span></div>
+        <div class="shot"><img src="shots/mecfs.png" alt="Weighted UniFrac PCoA coloured by group" loading="lazy"></div>
+        <div class="card-links"><a href="https://github.com/ahsan-omics/mecfs-gut-microbiome">View repository</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="eyebrow"><h2>Publications</h2></div>
+    <div class="pubs">
+      <article class="pub">
+        <div>
+          <p>Saddique, S. A., Haq, I. ul, <strong>Ahsan, M.</strong>, Asghar, M. U., Batool, M. F., Saeed, A., Khan, M. S., and Irem, S. (2026). Biotech innovation in cotton: enhancing crop resilience through precision pest control. In <i>Explicable Agriculture: Microbial Ecology, Bio Innovations and Crop Production</i> (pp. 247 to 254). Unique Scientific Publishers. <a href="https://uniquescientificpublishers.com/pdf-files/TL/explicable-agriculture/247-254.pdf" style="color:var(--accent)">PDF</a></p>
+          <div class="meta"><span class="tag">Book chapter</span></div>
+        </div>
+      </article>
+      <article class="pub">
+        <div>
+          <p>Rafi, M. A., and Ali, A. <i>BiomeDelta: an automated pipeline from raw shotgun metagenomic reads to group level statistical comparison.</i> Manuscript in preparation.</p>
+          <div class="meta"><span class="tag">In preparation</span><span class="tag">First author</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="eyebrow"><h2>Background</h2></div>
+    <div class="grid2">
+      <div>
+        <h3 class="mono" style="margin-bottom:16px">Education</h3>
+        <div class="timeline">
+          <div class="entry">
+            <div class="when">Sept 2024 to Dec 2026</div>
+            <h3>M.S. Industrial Biotechnology</h3>
+            <div class="where">Atta ur Rahman School of Applied Biosciences, NUST, Islamabad</div>
+            <ul>
+              <li>CGPA 3.45 of 4.0. Research focus in bioinformatics and metagenomics.</li>
+              <li>Thesis on BiomeDelta, supervised by Prof. Dr. Amjad Ali. Defence November 2026.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="when">Sept 2019 to July 2023</div>
+            <h3>B.S. (Hons.) Biotechnology</h3>
+            <div class="where">Government College University, Lahore</div>
+            <ul><li>Molecular biology, microbial genetics, recombinant DNA technology, bioinformatics I and II.</li></ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="mono" style="margin-bottom:16px">Experience</h3>
+        <div class="timeline">
+          <div class="entry">
+            <div class="when">June 2025 to present</div>
+            <h3>Graduate Researcher</h3>
+            <div class="where">Integrative Biology and Genomics Lab, ASAB, NUST</div>
+            <ul>
+              <li>Designed and built BiomeDelta end to end, from input validation to the final HTML report.</li>
+              <li>Implemented the statistics inside the pipeline: alpha diversity, Bray Curtis PCoA, PERMANOVA and PERMDISP in Python validated against R vegan, ALDEx2, and conditional MaAsLin3.</li>
+              <li>Ran the pipeline on the NUST HPC cluster, including a 138 sample benchmark.</li>
+            </ul>
+          </div>
+          <div class="entry">
+            <div class="when">Mar to Apr 2023</div>
+            <h3>Research Intern, Department of Pathology</h3>
+            <div class="where">Allama Iqbal Medical College and Jinnah Hospital, Lahore</div>
+            <ul><li>Clinical microbiology, haematology, urinalysis and molecular diagnostics. Culture and identification, Gram and Ziehl Neelsen staining, CBC, GeneXpert.</li></ul>
+          </div>
+          <div class="entry">
+            <div class="when">Sept 2022 to June 2023</div>
+            <h3>Undergraduate Researcher</h3>
+            <div class="where">Dr. Ikram ul Haq Institute of Industrial Biotechnology, GCU, Lahore</div>
+            <ul><li>Bacterial isolation and purification, aseptic technique, media preparation, spectrophotometric growth measurement and DNA isolation.</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="eyebrow"><h2>Skills</h2></div>
+    <div class="grid2" style="gap:26px">
+      <div class="skillset">
+        <h3 class="mono">Workflows and languages</h3>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">R</span><span class="chip">Bash</span><span class="chip">Snakemake</span><span class="chip">Conda and Mamba</span><span class="chip">Git and GitHub</span><span class="chip">Linux</span><span class="chip">SLURM</span><span class="chip">HPC clusters</span><span class="chip">Galaxy</span><span class="chip">KBase</span>
+        </div>
+      </div>
+      <div class="skillset">
+        <h3 class="mono">Sequencing analysis</h3>
+        <div class="chips">
+          <span class="chip">FastQC</span><span class="chip">MultiQC</span><span class="chip">fastp</span><span class="chip">Bowtie2</span><span class="chip">Kraken2</span><span class="chip">Bracken</span><span class="chip">MetaPhlAn</span><span class="chip">QIIME 2</span><span class="chip">DADA2</span><span class="chip">vsearch</span><span class="chip">MEGAHIT</span><span class="chip">CheckM</span><span class="chip">Prokka</span><span class="chip">MAFFT</span><span class="chip">FastTree</span>
+        </div>
+      </div>
+      <div class="skillset">
+        <h3 class="mono">Comparative genomics</h3>
+        <div class="chips">
+          <span class="chip">Roary</span><span class="chip">Panaroo</span><span class="chip">BPGA</span><span class="chip">snippy</span><span class="chip">bcftools</span><span class="chip">GATK</span><span class="chip">AMRFinderPlus</span><span class="chip">ABRicate</span><span class="chip">PlasmidFinder</span>
+        </div>
+      </div>
+      <div class="skillset">
+        <h3 class="mono">Statistics and visualisation</h3>
+        <div class="chips">
+          <span class="chip">PERMANOVA and PERMDISP</span><span class="chip">ALDEx2</span><span class="chip">MaAsLin3</span><span class="chip">ANCOM-BC</span><span class="chip">vegan</span><span class="chip">phyloseq</span><span class="chip">Ordination</span><span class="chip">Matplotlib</span><span class="chip">Plotly</span><span class="chip">ggplot2</span><span class="chip">SPSS</span>
+        </div>
+      </div>
+      <div class="skillset">
+        <h3 class="mono">Structural and molecular</h3>
+        <div class="chips">
+          <span class="chip">AutoDock Vina</span><span class="chip">PyRx</span><span class="chip">PyMOL</span><span class="chip">Discovery Studio</span><span class="chip">SnapGene</span>
+        </div>
+      </div>
+      <div class="skillset">
+        <h3 class="mono">Wet lab</h3>
+        <div class="chips">
+          <span class="chip">PCR</span><span class="chip">Gel electrophoresis</span><span class="chip">SDS PAGE</span><span class="chip">DNA extraction</span><span class="chip">Bacterial culture</span><span class="chip">Biochemical identification</span><span class="chip">Gram staining</span><span class="chip">Spectrophotometry</span><span class="chip">Clinical sample handling</span>
+        </div>
+      </div>
+  </section>
+
+  <section id="more">
+    <div class="eyebrow"><h2>Talks, training and awards</h2></div>
+    <div class="grid2" style="gap:26px">
+      <div>
+        <h3 class="mono" style="margin-bottom:14px">Presentations and service</h3>
+        <ul class="plain">
+          <li><span class="yr">Nov 2025</span><span><b>Poster:</b> Comparative genomic insights into multi drug resistant uropathogenic <i>Escherichia coli</i> from Pakistan reveal resistance and virulence patterns. One Day International Microbiology Symposium, ASAB, NUST.</span></li>
+          <li><span class="yr">Nov 2025</span><span><b>Organising team,</b> One Day International Microbiology Symposium, ASAB, NUST.</span></li>
+          <li><span class="yr">Sept 2025</span><span><b>Organising team,</b> 11th Annual Neuroscience Conference, PASBAN and ASAB, NUST.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mono" style="margin-bottom:14px">Training</h3>
+        <ul class="plain">
+          <li><span class="yr">Aug 2026</span><span>Statistical Analysis of Data for Researchers, Higher Education Commission Pakistan, Coursera</span></li>
+          <li><span class="yr">July 2026</span><span>Introduction to Git and GitHub, Google, Coursera</span></li>
+          <li><span class="yr">Oct 2025</span><span>Master Metagenomics and Microbiome Data Analysis Using Linux, Udemy</span></li>
+          <li><span class="yr">Oct 2025</span><span>Python for Biologists and Beginners, Udemy</span></li>
+          <li><span class="yr">July 2025</span><span>Metagenomic Data Analysis, hands on workshop, MGBio and ASAB, NUST</span></li>
+          <li><span class="yr">Apr 2025</span><span>Whole Genome Sequencing of Bacterial Genomes, Technical University of Denmark, Coursera</span></li>
+          <li><span class="yr">Jan 2025</span><span>Access Bioinformatics Databases with Biopython, Coursera</span></li>
+          <li><span class="yr">June 2024</span><span>Hands On Genomics: Evolution in Biotechnology, Genomac Hub</span></li>
+        </ul>
+        <h3 class="mono" style="margin:24px 0 14px">Awards</h3>
+        <ul class="plain">
+          <li><span class="yr">2023</span><span>2nd position, Inter University Online Quiz Competition, Khorana Society of Biotechnology</span></li>
+          <li><span class="yr">2017</span><span>Merit Laptop Award, Government of Pakistan, for matriculation performance</span></li>
+          <li><span class="yr">2016</span><span>Fully funded merit scholarship for the full intermediate session, The Educators College</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <h2>Get in touch</h2>
+      <p style="color:var(--muted);max-width:60ch">I am seeking a PhD position in computational microbiology, metagenomics and microbial genomics. If my work looks relevant to your group, I would be glad to hear from you.</p>
+      <div class="cta" style="margin-top:20px">
+        <a class="btn primary" href="mailto:ahsan505rafi@gmail.com">ahsan505rafi@gmail.com</a>
+        <a class="btn" href="mailto:mahsan.msibt13asab@student.nust.edu.pk">mahsan.msibt13asab@student.nust.edu.pk</a>
+        <a class="btn" href="tel:+923431196007">+92 343 1196007</a>
+        <a class="btn" href="Muhammad_Ahsan_Rafi_CV.pdf">Curriculum vitae</a>
+        <a class="btn" href="https://github.com/ahsan-omics">github.com/ahsan-omics</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahsan-rafi/">linkedin.com/in/ahsan-rafi</a>
+      </div>
+    </div>
+    <footer>
+      <p style="margin:0">Muhammad Ahsan Rafi, Islamabad, Pakistan. Built as a single HTML file, no framework. <a href="https://github.com/ahsan-omics" style="color:var(--accent)">Source</a>.</p>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+// Theme toggle. Everything above works without this.
+(function () {
+  var key = 'theme';
+  var saved = null;
+  try { saved = localStorage.getItem(key); } catch (e) {}
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  var btn = document.getElementById('themeToggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var now = document.documentElement.getAttribute('data-theme') || (dark ? 'dark' : 'light');
+    var next = now === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+
+// Highlight the section being read. Progressive enhancement only.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var sections = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('active'); });
+      if (map[e.target.id]) map[e.target.id].classList.add('active');
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  sections.forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>

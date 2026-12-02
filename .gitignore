@@ -1,0 +1,4 @@
+# Local render checks, not part of the site.
+.preview/
+
+.DS_Store
